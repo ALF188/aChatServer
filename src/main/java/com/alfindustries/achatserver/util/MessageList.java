@@ -1,23 +1,24 @@
 package com.alfindustries.achatserver.util;
 
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-public class MessageList extends ListElement {
+public class MessageList {
+    private final Deque<String> messageList;
 
     public MessageList() {
-        super();
-    }
-
-    public ArrayList<String> getMessageList() {
-        return getArrayList();
+        messageList = new ArrayDeque<>(500);
     }
 
     public void addMessage(String message) {
-        addItem(message);
+        if(messageList.size() >= 500) {
+            messageList.pollFirst();
+        }
+        messageList.offerLast(message);
     }
 
-    public void removeMessage(String message) {
-        removeItem(message);
+    public Deque<String> getMessageList() {
+        return messageList;
     }
 
 }

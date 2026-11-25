@@ -2,25 +2,35 @@ package com.alfindustries.achatserver.util;
 
 import java.util.ArrayList;
 
-public class UserList extends ListElement{
+public class UserList {
+
+    private final ArrayList<String> arrayList;
 
     public UserList() {
-        super();
+        this.arrayList = new ArrayList<>();
     }
 
     public ArrayList<String> getUserList() {
-        return getArrayList();
+        return arrayList;
     }
 
-    public void addUser(String user) {
-        addItem(user);
+    public void addUser(String item) {
+        arrayList.add(item);
     }
 
-    public void removeUser(String user) {
-        removeItem(user);
+    public void removeUser(String item) {
+        arrayList.remove(item);
+    }
+
+    public void clearList() {
+        arrayList.clear();
+    }
+
+    public int getCount() {
+        return arrayList.size();
     }
 
     public boolean checkUser(String user) {
-        return getUserList().contains(user);
+        return arrayList.contains(user);
     }
 }

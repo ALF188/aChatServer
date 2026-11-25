@@ -13,10 +13,13 @@ import org.java_websocket.server.WebSocketServer;
 import java.net.InetSocketAddress;
 import java.util.HashMap;
 import java.util.UUID;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @ExtensionMethod({WebsocketExtension.class, HashMapExtension.class})
 public abstract class AChatServer extends WebSocketServer {
-    HashMap<String, WebSocket> sessionList = new HashMap<>();
+    private final HashMap<String, WebSocket> sessionList = new HashMap<>();
+    private static final Logger LOGGER = Logger.getLogger(AChatServer.class.getName());
 
     public AChatServer(InetSocketAddress address) {
         super(address);
@@ -49,7 +52,7 @@ public abstract class AChatServer extends WebSocketServer {
 
     @Override
     public void onError(WebSocket conn, Exception ex) {
-
+        LOGGER.log(Level.SEVERE, "Socket failure", ex);
     }
 
     @Override
@@ -57,5 +60,7 @@ public abstract class AChatServer extends WebSocketServer {
         System.out.println("Server started on " + getAddress().getHostName()+":"+getPort());
     }
 
-
+    public HashMap<String, WebSocket> getSessionList() {
+        return sessionList;
+    }
 }
