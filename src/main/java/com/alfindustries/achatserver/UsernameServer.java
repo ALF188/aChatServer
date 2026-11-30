@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 
 import static com.alfindustries.achatserver.Constants.Server.*;
+import static com.alfindustries.achatserver.Constants.Username.*;
 
 public class UsernameServer {
 
@@ -42,6 +43,6 @@ public class UsernameServer {
     }
 
     private boolean validateUsername(String username) {
-        return true;
+        return USERNAME_PATTERN.matcher(username).matches();
     }
 }
