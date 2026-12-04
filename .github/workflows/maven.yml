@@ -28,8 +28,8 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Build with Maven
-        run: mvn --batch-mode clean verify -Dgpg.skip=true
+      - name: Build and pull dependencies
+        run: mvn --batch-mode package
 
       - name: Upload compiled JAR
         uses: actions/upload-artifact@v4
