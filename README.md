@@ -19,7 +19,7 @@ connected users and the 500 most recent chat messages.
 
 ## Run the server
 
-Download the latest *jar-with-dependencie*s from the [Releases](https://github.com/ALF188/aChatServer/releases/latest) page
+Download the latest jar from the [Releases](https://github.com/ALF188/aChatServer/releases/latest) page
 
 Run the jar file:
 
