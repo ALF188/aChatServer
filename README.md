@@ -8,29 +8,23 @@ connected users and the 500 most recent chat messages.
 
 - WebSocket chat on port `8080`
 - HTTP username availability checks on port `8081`
-- Alphanumeric usernames from 1 to 15 characters
-- In-memory connected-user and message lists
+- Allows alphanumeric usernames from 1 to 15 characters
+- Connected user and message lists
 - Join and disconnect notifications
-- Maven build and executable JAR output
 
 ## Requirements
 
 - Java 26
-- Maven
+- Maven (for building)
 
 ## Run the server
 
-From the repository root:
+Download the latest *jar-with-dependencie*s from the [Releases](https://github.com/ALF188/aChatServer/releases/latest) page
+
+Run the jar file:
 
 ```bash
-mvn clean package
-java -jar target/aChatServer2-1.0-SNAPSHOT-jar-with-dependencies.jar
-```
-
-You can also run it directly through Maven:
-
-```bash
-mvn compile exec:java
+java -jar aChatServer.jar
 ```
 
 By default, the server listens on `localhost:8080` for WebSocket connections
@@ -45,7 +39,7 @@ java \
   -Dserver.host=0.0.0.0 \
   -Dserver.chatPort=8080 \
   -Dserver.usernamePort=8081 \
-  -jar target/aChatServer2-1.0-SNAPSHOT-jar-with-dependencies.jar
+  -jar target/aChatServer.jar
 ```
 
 | Property | Default | Description |
@@ -130,6 +124,3 @@ files:
 ```bash
 mvn clean package
 ```
-
-The GitHub Actions workflow also runs `mvn clean verify` for pushes and pull
-requests targeting `main`.
