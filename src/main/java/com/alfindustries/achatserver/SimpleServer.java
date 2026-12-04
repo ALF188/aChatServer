@@ -1,12 +1,12 @@
 package com.alfindustries.achatserver;
 
-import com.alfindustries.achatserver.util.Library.AChatServer;
-import com.alfindustries.achatserver.util.Library.util.Messages.Message;
-import com.alfindustries.achatserver.util.Library.util.WebsocketExtension;
+import io.github.alf188.WebsocketServer.*;
+import io.github.alf188.WebsocketServer.util.messages.*;
 import com.alfindustries.achatserver.Handler.ReceiveMessage;
 import com.alfindustries.achatserver.util.MessageList;
 import com.alfindustries.achatserver.util.UserList;
 import com.google.gson.Gson;
+import io.github.alf188.WebsocketServer.util.WebsocketExtension;
 import lombok.experimental.ExtensionMethod;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
@@ -14,26 +14,23 @@ import org.java_websocket.handshake.ClientHandshake;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 
+/**
+ * Websocket server extending {@code io.github.alf18.WebsocketServer}
+ */
 @ExtensionMethod({WebsocketExtension.class})
-public class SimpleServer extends AChatServer {
+public class SimpleServer extends WebsocketServer {
     private static final UserList userList = new UserList();
-    private static final UsernameServer usernameServer;
+    private static UsernameServer usernameServer;
     private static final Gson gson = new Gson();
     private static final MessageList messageList = new MessageList();
 
-    static {
-        try {
-            usernameServer = new UsernameServer(userList);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public SimpleServer(InetSocketAddress address) {
+    public SimpleServer(InetSocketAddress address, InetSocketAddress usernameAddress) throws IOException {
         super(address);
 
         ReceiveMessage.setUserList(userList);
         ReceiveMessage.setMessageList(messageList);
+
+        usernameServer = new UsernameServer(userList, usernameAddress);
     }
 
     @Override

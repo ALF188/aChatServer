@@ -7,14 +7,17 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 
-import static com.alfindustries.achatserver.Constants.Server.*;
 import static com.alfindustries.achatserver.Constants.Username.*;
 
 public class UsernameServer {
 
-    public UsernameServer(UserList userList) throws IOException {
+    /**
+     * Creates a web server that returns whether a given username is available
+     * @param userList Static reference to a {@link UserList}
+     */
+    public UsernameServer(UserList userList, InetSocketAddress address) throws IOException {
 
-        HttpServer httpServer = HttpServer.create(new InetSocketAddress(SERVER_ADDR, USERNAME_PORT), 0);
+        HttpServer httpServer = HttpServer.create(address, 0);
 
         httpServer.createContext("/check-username", exchange -> {
             String query = exchange.getRequestURI().getQuery();
@@ -25,7 +28,7 @@ public class UsernameServer {
 
             boolean isAvailable = !username.isBlank() && validateUsername(username) && !userList.checkUser(username);
 
-            String response = "";
+            String response;
             if (isAvailable) {
                 response = "AVAILABLE";
             } else {
@@ -39,9 +42,10 @@ public class UsernameServer {
          });
 
         httpServer.start();
-        System.out.println("Username server started on " + SERVER_ADDR + ":" + USERNAME_PORT + "/check-username");
+        System.out.println("Username server started on " + address.getHostName() + ":" + address.getPort() + "/check-username");
     }
 
+    /// Checks if username matches regex pattern of any alphanumeric values with 1-15 characters
     private boolean validateUsername(String username) {
         return USERNAME_PATTERN.matcher(username).matches();
     }
