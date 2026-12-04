@@ -1,8 +1,8 @@
 # aChatServer
 
 
-[![Latest Release](https://gitlab.com/uwplatt1/courseprojects/fall2026/cs2430/feldera-projects/aChatServer2/-/badges/release.svg)](https://gitlab.com/uwplatt1/courseprojects/fall2026/cs2430/feldera-projects/aChatServer2/-/releases)
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+![GitHub Release](https://img.shields.io/github/v/release/ALF188/aChatServer)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 
 `aChatServer` is a Java WebSocket chat server with an HTTP endpoint for
