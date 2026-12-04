@@ -1,5 +1,10 @@
 # aChatServer
 
+
+[![Latest Release](https://gitlab.com/uwplatt1/courseprojects/fall2026/cs2430/feldera-projects/aChatServer2/-/badges/release.svg)](https://gitlab.com/uwplatt1/courseprojects/fall2026/cs2430/feldera-projects/aChatServer2/-/releases)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+
+
 `aChatServer` is a Java WebSocket chat server with an HTTP endpoint for
 checking whether a username is available. It keeps an in-memory list of
 connected users and the 500 most recent chat messages.
