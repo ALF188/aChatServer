@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 
-`aChatServer` is a Java WebSocket chat server with an HTTP endpoint for
+aChatServer is a Java WebSocket chat server with an HTTP endpoint for
 checking whether a username is available. It keeps an in-memory list of
 connected users and the 500 most recent chat messages.
 
