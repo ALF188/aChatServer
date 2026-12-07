@@ -2,7 +2,6 @@ package com.alfindustries.achatserver;
 
 import io.github.alf188.WebsocketServer.*;
 import io.github.alf188.WebsocketServer.util.messages.*;
-import com.alfindustries.achatserver.Handler.ReceiveMessage;
 import com.alfindustries.achatserver.util.MessageList;
 import com.alfindustries.achatserver.util.UserList;
 import com.google.gson.Gson;
@@ -59,7 +58,6 @@ public class SimpleServer extends WebsocketServer {
                     socket.send(gson.toJson(input));
                 }
             }
-
         }
         if (input.messageType().equals("message")) {
             super.onMessage(conn, message);

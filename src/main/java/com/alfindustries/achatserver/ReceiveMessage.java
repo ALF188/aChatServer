@@ -1,4 +1,4 @@
-package com.alfindustries.achatserver.Handler;
+package com.alfindustries.achatserver;
 
 import io.github.alf188.WebsocketServer.util.messages.*;
 import io.github.alf188.WebsocketServer.util.*;
@@ -54,6 +54,10 @@ public class ReceiveMessage {
 
             input.user().addProperty("userList", gson.toJsonTree(userList));
             session.send(gson.toJson(input));
+
+            Message welcomeMessage = new Message("welcome", session.get(), "");
+            String welcomeOutput = gson.toJson(welcomeMessage);
+            session.send(welcomeOutput);
         } else if (input.messageType().equals("request")) {
             String request = input.message();
 
