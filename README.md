@@ -129,3 +129,12 @@ files:
 ```bash
 mvn clean package
 ```
+
+## Known Limitations
+
+Currently, the client only allows text to be sent to / from the server.
+
+## AI Assistance
+
+AI was used as a reference to help understand the libraries used.
+No code was generated using AI.
