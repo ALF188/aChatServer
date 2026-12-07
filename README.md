@@ -58,7 +58,7 @@ java \
 Send an HTTP `GET` request to:
 
 ```text
-http://localhost:8081/check-username?username=ExampleUser
+http://localhost:8081/check-username?username=user
 ```
 
 The response is:
@@ -90,10 +90,13 @@ A connection message should include a username and a `messageType`:
 ```json
 {
   "messageType": "connection",
-  "message": "",
   "user": {
-    "username": "ExampleUser"
-  }
+    "id": "temp"
+    "properties": {
+      "username": "user"
+    }
+  },
+  "message": ""
 }
 ```
 
@@ -102,10 +105,13 @@ A chat message uses the same structure with `messageType` set to `message`:
 ```json
 {
   "messageType": "message",
-  "message": "Hello!",
   "user": {
-    "username": "ExampleUser"
+    "id": "95117ad6-4ba4-4284-8616-01eecc21869e"
+    "properties": {
+      "username": "user"
+    }
   }
+  "message": "Hello!"
 }
 ```
 
@@ -114,17 +120,19 @@ To request the latest 500 messages:
 ```json
 {
   "messageType": "request",
-  "message": "messageList",
   "user": {
-    "username": "ExampleUser"
-  }
+    "id": "95117ad6-4ba4-4284-8616-01eecc21869e"
+    "properties": {
+      "username": "user"
+    }
+  },
+  "message": "messageList"
 }
 ```
 
 ## Build
 
-Build the project and produce both standard and dependency-inclusive JAR
-files:
+Build the project to a jar: 
 
 ```bash
 mvn clean package
